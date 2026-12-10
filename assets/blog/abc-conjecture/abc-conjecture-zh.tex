@@ -1,0 +1,93 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,fontset=fandol]{ctexart}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={abc 猜想：素因子如何约束和的大小}}
+\definecolor{ink}{HTML}{173B44}
+\definecolor{accent}{HTML}{096D66}
+\ctexset{section={format=\Large\bfseries\color{ink},numbering=false,
+  beforeskip=1.0em,afterskip=.45em}}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\shot}[1]{\par\smallskip\noindent{\small\color{accent}\textbf{画面}\quad #1}\par}
+\setlength{\parskip}{.35em}
+\pagestyle{plain}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{ink} \(abc\) 猜想：素因子如何约束和的大小}\par
+  \smallskip {\small 中文短视频讲稿}
+\end{center}
+
+\section{从相邻的两个数说起}
+八和九只差一。做素因子分解，八的素因子全是二，九的素因子全是三。
+换句话说，二的三次方加一，刚好就是三的平方：
+\[
+   \underbrace{2\cdot2\cdot2}_{8}+1
+       =\underbrace{3\cdot3}_{9}.
+\]
+那二的七次方加一呢？这次除了三，还有一个素因子四十三。
+\[
+   2^7+1=129=3\cdot43.
+\]
+像 \(2^3+1=3^2\) 这样的情形，会出现无穷多次吗？也就是说，会不会有无穷多个正整数 \(m\)，使 \(2^m+1\) 恰好是三的幂？更一般地，在互素的加法 \(a+b=c\) 中，如果规定三个数只能用给定的几种素因子，\(c\) 能有多大？
+\shot{让八个点和相邻的第九个点先后出现。把前八个点排成 \(2\times2\times2\) 的立方体，再把九个点排成 \(3\times3\) 的方阵。}
+
+\section{每种素因子只算一次}
+把正整数 \(N\) 的每种素因子各取一个，相乘就得到它的\textbf{根基}
+\(\displaystyle \rad(N)=\prod_{p\mid N,\ p\text{ 为质数}}p\)，并约定 \(\rad(1)=1\)。
+对刚才的两道加法，把三个数放在一起算：
+\[
+\begin{aligned}
+  8+1=9       &\quad &\rad(8\cdot1\cdot9)&=2\cdot3=6,\\
+  128+1=129   &      &\rad(128\cdot1\cdot129)&=2\cdot3\cdot43=258.
+\end{aligned}
+\]
+第一组里，和是九，根基只有六。既然和可以比根基大，那知道了根基，我们还能给和定个上限吗？
+
+\section{\texorpdfstring{\(abc\)}{abc} 猜想说了什么？}
+设 \(a,b,c\) 是正整数，\(a+b=c\)，且 \(a,b\) 互素（于是三者两两互素）。记 \(R=\rad(abc)\)。Masser 和 Oesterlé 提出的 \(abc\) 猜想断言：
+\[
+   \boxed{\quad\text{对每个 }\varepsilon>0,\ \text{存在常数 }K_\varepsilon>0,
+          \qquad c\le K_\varepsilon R^{\,1+\varepsilon}.\quad}
+\]
+这等价于，任意固定一个 \(\varepsilon>0\)，满足 \(c>R^{1+\varepsilon}\) 的三元组都只有有限多个。
+
+\newpage
+\section{如果猜想成立，加一能遇到多少次纯幂？}
+回到开头。能否反复选取正整数 \(m,n\)，让二的幂加一，恰好变成三的幂？
+\[
+                     2^m+1=3^n .
+\]
+每出现一个解，三个数合起来的根基就恰好是 \(2\cdot3=6\)，不管指数多大。
+在猜想中取 \(\varepsilon=1\)，立刻得到
+\[
+                     3^n\le K_1\cdot 6^2.
+\]
+右边是一个固定的数，三的幂却越乘越大。因此 \(n\) 只有有限种可能，每个 \(n\) 又至多对应一个 \(m\)。
+由此可见，若 \(abc\) 猜想成立，则方程 \(2^m+1=3^n\) 只有有限多个正整数解 \((m,n)\)，其中一组为 \((3,2)\)。
+更一般地，固定一个有限质数集 \(S\)。考虑满足 \(a+b=c\) 和 \(\gcd(a,b)=1\) 的正整数三元组 \((a,b,c)\)。若 \(abc\) 的所有素因子均属于 \(S\)，则 \(\rad(abc)\le\prod_{p\in S}p\)。由 \(abc\) 猜想可得 \(c\le K_1\bigl(\prod_{p\in S}p\bigr)^2\)，因此这样的三元组只有有限多个。
+\shot{依次点亮 \(2^m\) 和 \(3^n\) 的底数，把指数淡去。保留屏幕中央的 \(2\cdot3=6\)，再把 \(3^n\) 与固定上界 \(36K_1\) 并排显示。}
+
+\section{如果把三个数都升到同一高次幂呢？}
+考虑费马方程 \(x^n+y^n=z^n\)，其中 \(x,y,z\) 是正整数，\(n\ge3\)。
+若有解，约去 \(x,y\) 的最大公因子即可取到互素解，因为这个公因子也整除 \(z\)。
+升到 \(n\) 次幂会让数变大，却不会带来新的素因子。因此
+\[
+   \rad(x^ny^nz^n)=\rad(xyz)\le xyz<z^3,
+\]
+最后一步用到了 \(x<z\) 和 \(y<z\)。再取 \(\varepsilon=1\)，把猜想用在这三个 \(n\) 次幂上，便得到
+\[
+   z^n\le K_1\,\rad(xyz)^2<K_1z^6,
+   \qquad\text{也就是}\qquad z^{\,n-6}<K_1 .
+\]
+对于 \(n>6\)，左边至少是 \(2^{n-6}\)，而右边和 \(n\) 无关。因此，\textbf{若 \(abc\) 猜想成立，费马方程对所有充分大的指数都没有正整数解}。完整的费马大定理已由怀尔斯等人证明，涵盖每个 \(n\ge3\)。这里从 \(abc\) 出发，几行就能看见大指数受到限制的原因。
+
+2026 年 12 月，Levent Alpöge 在\href{https://x.com/__alpoge__/status/2130080183470411888}{一则公开帖文}中称，他和一位同事在 Claude 的协助下证明了数域上的 \(abc\) 猜想，完整证明仍待公开。
+
+\vfill
+\noindent{\small\color{accent}延伸阅读}\quad
+{\small Darmon 与 Granville 在论文第 5.2 节中给出了猜想的标准表述，并讨论了三个幂的指数可以各不相同时的推论。
+\href{https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf}{阅读原文（英文 PDF）}。}
+\end{document}
